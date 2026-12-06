@@ -1,13 +1,13 @@
-# Enterprise GraphRAG with Regulatory Citation Lineage
+# Enterprise GraphRAG Compliance
 
 <p align="left">
-  <img src="https://img.shields.io/badge/GraphRAG-NetworkX%20%2B%20Neo4j%20Cypher-10B981?style=flat-square" alt="GraphRAG">
+  <img src="https://img.shields.io/badge/GraphRAG-NetworkX%20%2B%20Cypher-10B981?style=flat-square" alt="GraphRAG">
   <img src="https://img.shields.io/badge/Compliance-EU%20AI%20Act%20%7C%20GDPR-8B5CF6?style=flat-square" alt="EU AI Act & GDPR">
-  <img src="https://img.shields.io/badge/Provenance-Multi--Hop%20Lineage-0EA5E9?style=flat-square" alt="Lineage">
+  <img src="https://img.shields.io/badge/Provenance-Citation%20Lineage-0EA5E9?style=flat-square" alt="Lineage">
   <img src="https://img.shields.io/badge/CI-Ruff%20%7C%20Bandit%20%7C%20Pytest-F59E0B?style=flat-square" alt="CI">
 </p>
 
-A **Hybrid Property-Graph + Vector Retrieval (GraphRAG)** engine combining **NetworkX** graph traversal, **Neo4j Cypher** query generation, and vector similarity over European regulatory texts (**EU AI Act 2024/1689** & **GDPR**) to produce **verifiable, multi-hop technical control lineage**.
+A lightweight **Hybrid Property-Graph + Vector Retrieval (GraphRAG)** reference engine combining **NetworkX** graph traversal, token-vector cosine similarity, and **Cypher** query generation over European regulatory texts (**EU AI Act 2024/1689** & **GDPR**) to produce **verifiable technical control lineage**.
 
 ---
 
@@ -22,7 +22,7 @@ A **Hybrid Property-Graph + Vector Retrieval (GraphRAG)** engine combining **Net
 
 ## Why GraphRAG for Regulatory Lineage?
 
-Flat chunk-based RAG retrieves isolated paragraphs without preserving the structural relationships between **legal obligations** (e.g., *EU AI Act Article 14*) and **engineering controls** (e.g., *human-in-the-loop escalation gates*). GraphRAG bridges vector retrieval with property-graph traversal so every answer carries an auditable provenance path.
+Flat chunk-based RAG retrieves isolated paragraphs without preserving the structural relationships between **legal obligations** (e.g., *EU AI Act Article 14*) and **engineering controls** (e.g., *human-in-the-loop escalation gates*). GraphRAG bridges vector retrieval with property-graph traversal so every answer carries an auditable provenance path alongside an equivalent Cypher query.
 
 ---
 
@@ -33,13 +33,13 @@ Compliance Query ("high-risk AI human oversight")
                      │
                      ▼
        ┌───────────────────────────┐
-       │   Vector Similarity Rank  │ ──▶ Matches Clause Nodes (Art. 12, 14, GDPR 25)
+       │ Token-Vector Cosine Rank  │ ──▶ Matches Clause Nodes (Art. 12, 14, GDPR 25)
        └───────────────────────────┘
                      │
                      ▼
        ┌───────────────────────────┐
        │  Property-Graph Traversal │ ──▶ Expands [:REQUIRES_CONTROL] Edges
-       │   (NetworkX / Neo4j)      │
+       │  (NetworkX + Cypher Gen)  │
        └───────────────────────────┘
                      │
                      ▼
@@ -54,8 +54,8 @@ Compliance Query ("high-risk AI human oversight")
 ## Quick Start
 
 ```bash
-git clone https://github.com/FirdowsRahaman/enterprise-graphrag-lineage.git
-cd enterprise-graphrag-lineage
+git clone https://github.com/FirdowsRahaman/enterprise-graphrag-compliance.git
+cd enterprise-graphrag-compliance
 pip install -r requirements.txt
 PYTHONPATH=. pytest tests -v
 ```
